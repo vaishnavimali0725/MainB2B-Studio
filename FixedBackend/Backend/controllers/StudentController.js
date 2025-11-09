@@ -11,6 +11,31 @@ export const getStudents = async (req, res) => {
   }
 };
 
+// ✅ Add new student (Register)
+export const addStudent = async (req, res) => {
+  try {
+    const { name, email, password, phone, batch } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "All required fields must be provided" });
+    }
+
+    const existingStudent = await Student.findOne({ email });
+    if (existingStudent) {
+      return res.status(400).json({ message: "Student already registered" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const newStudent = new Student({ name, email, password: hashedPassword, phone, batch });
+
+    await newStudent.save();
+    res.status(201).json({ message: "Student registered successfully", student: newStudent });
+  } catch (error) {
+    res.status(500).json({ message: "Error adding student", error: error.message });
+  }
+};
+
+
 //✅ Student Login
 export const studentLogin = async (req, res) => {
   try {

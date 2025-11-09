@@ -5,7 +5,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
-
+import connectDB from "./configs/db.js";
 // 📦 Import Routes
 import studentRoutes from "./routes/StudentRoutes.js";
 import instructorRoutes from "./routes/instructorRoutes.js";
@@ -22,6 +22,12 @@ import User from "./models/User.js";
 
 // ⚙️ Load Environment Variables
 dotenv.config();
+
+// ====================
+// Connect to MongoDB
+// ====================
+//await connectDB();
+
 
 const app = express();
 const PORT = process.env.PORT || 4000;
